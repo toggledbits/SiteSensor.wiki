@@ -18,3 +18,7 @@ Many weather services have converted to subscription models for their APIs, so t
 Note that in expression 1, I've used the `last()` function, because response.weather is returned as an array. It only ever has one element that I've seen, so this construction quickly selects that element. There are unit conversions in expressions 3 and 5 from OpenWeatherMap.org's published units to common US units. Expression 3 converts temperature in degrees Kelvin to Fahrenheit, and expression 5 converts pressure in millibars to inches of mercury. One could also convert the response's temperature to Celsius using `response.temp - 273.15`.
 
 In this example, I've set the query interval to every two hours (7200 seconds); you can use a shorter interval, but be aware of the query quota and your API agreement! 
+
+# Swedish National Weather
+
+Note that this recipe only works for locations in Sweden.
