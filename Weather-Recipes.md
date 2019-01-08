@@ -23,7 +23,7 @@ In this example, I've set the query interval to every two hours (7200 seconds); 
 
 # (US) National Weather Service Alerts and Warnings
 
-You can sign up for a free account to get the "app_id" and "app_code" values for the request below.
+You can [sign up for a free account at here.com](https://developer.here.com/plans) to get the "app_id" and "app_code" values for the request below.
 
 * Request URL: `https://weather.api.here.com/weather/1.0/report.json?app_id=your-app-id&app_code=your-app-code&product=nws_alerts&zipcode=your-zip-code`
 * Request Headers: none
