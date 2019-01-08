@@ -21,4 +21,19 @@ In this example, I've set the query interval to every two hours (7200 seconds); 
 
 # Swedish National Weather
 
-Note that this recipe only works for locations in Sweden.
+Note that the API used for this recipe is geographically limited and only works for locations in Sweden.
+
+* Request URL: `https://opendata-download-metfcst.smhi.se/api/category/pmp3g/version/2/geotype/point/lon/16.158/lat/58.5812/data.json` (change the lat/lon as needed for your location)
+* Request Headers: `none`
+* Request Interval: `3600` (recommended, since the forecasts are hourly)
+* Response type: `JSON data`
+* Trigger type: `URL unreachable...`
+* Trip Expression: none
+* Value Expression 1: `first( select( response.timeSeries[1].parameters, "name", "t" ).values )`
+* Value Expression 2: `first( select( response.timeSeries[1].parameters, "name", "r" ).values )`
+* Value Expression 3: `first( select( response.timeSeries[1].parameters, "name", "wd" ).values )`
+* Value Expression 4: `first( select( response.timeSeries[1].parameters, "name", "ws" ).values )`
+
+This API returns forecasts for the next ten days--a lot of data. We are only using the first forecast (response.timeSeries[1]), which is for the current hour. The forecast data is in an array called *parameters*, hence that reference. Since the *parameters* data is an array of objects, we use the `select()` function to find the object in the array where the value of the *name* key is the parameter name we're interested in: "t" for temperature, "r" for humidity, "ws" for wind speed, "wd" for wind direction. All of the types available are [documented here](http://opendata.smhi.se/apidocs/metfcst/parameters.html). So the result of the `select()` function is the parameter object we want in the first time series (first forecast). The value of the parameter object is given by the API as an array of one element (not sure why; I haven't seen any responses with more than one element in this array), so we use the `first()` function to just fetch the first (and in this case only) element from that array, and we have our value.
+
+The results are placed in the SiteSensor state variables (in service `urn:toggledbits-com:serviceId:SiteSensor1`) `Value1` (for temperature), `Value2` (for humidity), `Value3` (for wind direction), and `Value4` (for wind speed). You can access/respond to the variables from Reactor, Vera scene device triggers, Lua (e.g. `luup.variable_get( "urn:toggledbits-com:serviceId:SiteSensor1", "Value1", sensorDeviceNum )`) or other facilities that watch device state variables.
