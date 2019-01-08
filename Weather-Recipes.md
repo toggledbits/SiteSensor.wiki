@@ -21,6 +21,22 @@ Note that in expression 1, I've used the `last()` function, because response.wea
 
 In this example, I've set the query interval to every two hours (7200 seconds); you can use a shorter interval, but be aware of the query quota and your API agreement! 
 
+# (US) National Weather Service Alerts and Warnings
+
+You can sign up for a free account to get the "app_id" and "app_code" values for the request below.
+
+* Request URL: `https://weather.api.here.com/weather/1.0/report.json?app_id=your-app-id&app_code=your-app-code&product=nws_alerts&zipcode=your-zip-code`
+* Request Headers: none
+* Request Interval: `1800` (or whatever)
+* Request Timeout: `30` (default)
+* Response Type: `JSON data`
+* Trigger Type: `The result of an expression is TRUE`
+* Trip Expression: `len(response.nwsAlerts.warning) > 0`
+* Value Expression 1: `if(len(response.nwsAlerts.warning),response.nwsAlerts.warning[1].message,"No warnings")`
+* Value Expression 2: `if(len(response.nwsAlerts.watch),response.nwsAlerts.watch[1].message,"No watch")`
+
+The value expressions will contain the message of the first warning and watch, respectively. The SiteSensor device will also trip if there is more than one warning in effect for the location (good for notifications).
+
 # Swedish National Weather
 
 Note that the API used for this recipe is geographically limited and only works for locations in Sweden.
