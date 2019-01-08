@@ -1,3 +1,5 @@
+**NOTE: The wiki may word-wrap, depending on your display, so some recipe values shown below may be split across several lines, but they should not be configured that way. Any text** `that is formatted like this` **should be entered unbroken, on a single line, without CR/LFs.**
+
 # OpenWeatherMap
 
 Many weather services have converted to subscription models for their APIs, so the old Vera plugins for WeatherUnderground and others now no longer work without sign-up and monthly payment to their data sources. But OpenWeatherMap.org is still free, and you can use SiteSensor to get the current weather conditions in your area. You will need to sign up to get an "APPID" (which is basically an API key), but it's free.
