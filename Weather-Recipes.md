@@ -1,4 +1,4 @@
-**NOTE: The wiki may word-wrap, depending on your display, so some recipe values shown below may be split across several lines, but they should not be configured that way. Any text** `that is formatted like this` **should be entered unbroken, on a single line, without CR/LFs.**
+**NOTE: The wiki word-wraps, so some recipe values shown below may be split across several lines, but they should not be configured that way. Any text** `that is formatted like this` **should be entered unbroken, on a single line, without CR/LFs.**
 
 # OpenWeatherMap
 
