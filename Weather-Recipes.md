@@ -37,6 +37,8 @@ You can [sign up for a free account at here.com](https://developer.here.com/plan
 
 The value expressions will contain the message of the first warning and watch, respectively. The SiteSensor device will also trip if there is more than one warning in effect for the location (good for notifications).
 
+Currently, here.com's freemium account allows 250K requests per *month*, so in theory you could query every minute and be quite safe, but I don't recommend it--the data doesn't change that fast, usually, and you're just burning cycles. Keeping it >=600 seems reasonable (600 = 10 minutes, = 144 queries per day or just over 4,000 per month).
+
 # Swedish National Weather
 
 Note that the API used for this recipe is geographically limited and only works for locations in Sweden.
